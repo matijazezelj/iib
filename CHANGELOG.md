@@ -4,6 +4,11 @@ All notable changes to IIB (Identity in a Box) are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- `make backup` and `make restore`: the data, Grafana and `.env` in one private folder. A damaged backup is refused before anything changes.
+
+
 ### Fixed
 
 - The tiles showed "No data" or old numbers for some time after each sync, because they asked for a graph of the whole period (24 hours, a step of several minutes) and showed

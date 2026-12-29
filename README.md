@@ -134,6 +134,21 @@ The **IIB Overview** dashboard (`uid: iib-overview`) is provisioned automaticall
 
 ---
 
+## Backup and restore
+
+```bash
+make backup                                # writes backups/iib-<time>
+make restore BACKUP=backups/iib-<time>
+```
+
+It holds Authentik's database, media and templates, the metrics, Grafana and `.env`. Authentik's data is useless without the secret key from the same `.env`. Restore with the same major version of PostgreSQL. IIB stops for the copy, usually for a few seconds, so that the data is consistent.
+
+- The backup contains your users' password hashes and the secret key. Only your user can read it. Encrypt it before you copy it to another machine.
+- A damaged backup is refused before anything changes.
+- After a complete loss, clone the repository and run `make restore`. It puts `.env` back and starts IIB.
+- An existing `.env` is never overwritten. If yours differs, the restore stops and tells you what to do.
+- `make test-backup` loses and restores a throwaway copy. It needs a machine where IIB isn't running.
+
 ## In-a-box ecosystem
 
 | Tool | What it does |

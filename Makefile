@@ -1,4 +1,4 @@
-.PHONY: up down restart logs build clean generate-secrets sync-now
+.PHONY: up down restart logs build clean generate-secrets sync-now backup restore test-backup
 
 up: generate-secrets
 	docker compose up -d
@@ -42,6 +42,17 @@ generate-secrets:
 
 sync-now:
 	docker exec iib-monitor python /app/monitor.py --once
+
+# Stops the containers for the copy. The backup holds secrets, see README.md.
+backup:
+	@scripts/backup.sh backup
+
+restore:
+	@scripts/backup.sh restore "$(BACKUP)"
+
+# Loses and restores a throwaway copy
+test-backup:
+	@scripts/test-backup.sh
 
 clean:
 	docker compose down -v
