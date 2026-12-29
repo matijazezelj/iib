@@ -2,6 +2,13 @@
 
 All notable changes to IIB (Identity in a Box) are documented here.
 
+## [Unreleased]
+
+### Fixed
+
+- The tiles showed "No data" or old numbers for some time after each sync, because they asked for a graph of the whole period (24 hours, a step of several minutes) and showed
+  its last step. They now ask for the current value.
+
 ## [0.1.0] — 2026-05-29
 
 ### Added
