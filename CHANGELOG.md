@@ -4,10 +4,11 @@ All notable changes to IIB (Identity in a Box) are documented here.
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-30
+
 ### Added
 
 - `make backup` and `make restore`: the data, Grafana and `.env` in one private folder. A damaged backup is refused before anything changes.
-
 
 ### Fixed
 
